@@ -24,20 +24,27 @@ assets/       스크린샷 등 이미지 (필요할 때 만들면 됩니다)
 
 ### 스크린샷 넣기
 
-1. `assets/` 폴더에 이미지를 넣습니다 (예: `assets/project-t.png`)
-2. 해당 카드의 이 줄을
+1. 이미지를 `assets/`에 넣습니다. 고해상도 원본은 아래처럼 900px 폭으로 줄여서 넣으면 가볍습니다.
+2. 해당 카드의 `<div class="card__shot">` 안 내용을 `<img>` 한 줄로 바꿉니다
 
    ```html
-   <div class="card__shot-empty">[ SCREENSHOT ]<br>assets/project-t.png</div>
+   <img src="assets/project-t.jpg" alt="Project-T 게임 화면" loading="lazy" width="900" height="512">
    ```
 
-   이렇게 바꿉니다
+16:10 비율로 잘려(`object-fit: cover`) 들어갑니다.
 
-   ```html
-   <img src="assets/project-t.png" alt="Project-T 게임 화면">
-   ```
+원본이 크면 PowerShell로 리사이즈할 수 있습니다 (색이 많은 게임 캡처는 PNG보다 JPG가 10배 이상 가볍습니다):
 
-16:10 비율로 잘려 들어가며, 픽셀아트가 뭉개지지 않도록 `image-rendering: pixelated`가 적용돼 있습니다.
+```powershell
+Add-Type -AssemblyName System.Drawing
+$img = [System.Drawing.Image]::FromFile("원본경로.png")
+$w = 900; $h = [int]($img.Height * ($w / $img.Width))
+$bmp = New-Object System.Drawing.Bitmap($w, $h)
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.InterpolationMode = 'HighQualityBicubic'
+$g.DrawImage($img, 0, 0, $w, $h)
+$bmp.Save("assets\out.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
+```
 
 ### 영상 / PLAY 링크 연결하기
 
