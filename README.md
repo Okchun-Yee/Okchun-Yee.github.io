@@ -46,13 +46,27 @@ $g.DrawImage($img, 0, 0, $w, $h)
 $bmp.Save("assets\out.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
 ```
 
-### 영상 / PLAY 링크 연결하기
+### 영상 링크 바꾸기
 
-카드 안의 `COMING SOON` 줄을 지우고, 바로 아래 주석 처리된 두 줄의 주석을 풀어
-`영상_URL`, `저장소_URL` 자리를 실제 주소로 채우면 됩니다.
+각 카드의 `▶ 영상 보기` 버튼 `href`를 원하는 YouTube 주소로 바꾸면 됩니다.
+
+```html
+<a class="card__link card__link--play" style="margin-left: auto"
+   href="https://youtu.be/영상ID" target="_blank" rel="noopener">▶ 영상 보기</a>
+```
 
 > ⚠️ 영상 파일은 저장소에 직접 올리지 마세요. GitHub은 파일당 100MB 제한이 있고,
 > git 히스토리에 영구히 남아 저장소가 계속 무거워집니다. YouTube에 올리고 링크하세요.
+
+### 저장소 / 다운로드 버튼 추가하기
+
+영상 버튼 옆에 PLAY 버튼을 더 붙이고 싶으면, `▶ 영상 보기` 버튼에서
+`style="margin-left: auto"`를 빼고 아래 줄을 추가하면 됩니다.
+
+```html
+<a class="card__link card__link--play" style="margin-left: auto"
+   href="저장소_URL" target="_blank" rel="noopener">▶ PLAY</a>
+```
 
 ## 색상
 
