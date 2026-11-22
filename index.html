@@ -36,6 +36,7 @@
     --text:    #e8e8e8;
     --muted:   #b8b8b8;
     --dim:     #4a4a5a;
+    --gold:    #ffd23f;   /* 수상 배지 강조 */
     --pixel:   'Press Start 2P', monospace;   /* 영문 전용 (한글 글리프 없음) */
     --kr:      'Galmuri11', 'Press Start 2P', monospace;  /* 한글 픽셀 폰트 */
   }
@@ -241,6 +242,12 @@
   .card__title { font-size: 17px; font-weight: 700; color: var(--cyan); }
   .card__desc  { font-size: 14px; line-height: 1.7; color: var(--muted); flex: 1; }
   .card__ver   { font-size: 12px; color: var(--dim); }
+  .card__award {
+    align-self: flex-start; max-width: 100%;
+    font-family: var(--kr); font-size: 12px; font-weight: 700; line-height: 1.4;
+    color: var(--gold); border: 1px solid var(--gold);
+    padding: 5px 9px;
+  }
   .card__meta  { display: flex; gap: 8px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
   .card__engine {
     font-family: var(--pixel); font-size: 8px;
@@ -365,7 +372,7 @@
           <div class="card__file">PROJECT_T.exe</div>
         </div>
         <div class="card__shot">
-          <img src="assets/project-t.jpg" alt="Project-T 게임 화면 — 지하 던전에서 적과 대치하는 픽셀아트 액션" loading="lazy" width="900" height="512">
+          <img src="assets/project-t.jpg" alt="Project-T 커버 — 수중 동양 사원을 배경으로 한 2D 픽셀아트" loading="lazy" width="900" height="506">
         </div>
         <div class="card__body">
           <h3 class="card__title">Project-T</h3>
@@ -376,7 +383,8 @@
           <div class="card__ver">Unity 2022.3 LTS → 6.3 LTS</div>
           <div class="card__meta">
             <span class="card__engine">UNITY</span>
-            <a class="card__link card__link--play" style="margin-left: auto" href="https://youtu.be/Yd7RIYmSrM0" target="_blank" rel="noopener">▶ 영상 보기</a>
+            <a class="card__link card__link--video" href="https://youtu.be/Yd7RIYmSrM0" target="_blank" rel="noopener">영상</a>
+            <a class="card__link card__link--play" href="https://okchun-yee.itch.io/project-t" target="_blank" rel="noopener">▼ 데모 받기</a>
           </div>
         </div>
       </article>
@@ -391,9 +399,10 @@
         </div>
         <div class="card__body">
           <h3 class="card__title">THESEUS_Dev</h3>
+          <div class="card__award">🏆 2026 인디크래프트 챌린저 부문 최우수상</div>
           <p class="card__desc">
             언리얼 엔진을 독학으로 익혀 4개월 만에 완성한 1인칭 시네마틱 데모.
-            인디크래프트 합격작.
+            개발팀 '플루타코스'로 참가했습니다.
           </p>
           <div class="card__ver">Unreal Engine 5.7.4</div>
           <div class="card__meta">
